@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 type Work = {
   id: string;
@@ -6,6 +7,7 @@ type Work = {
   description: string;
   tech: string;
   url?: string;
+  imagePath: string;
 };
 
 const works: Work[] = [
@@ -15,6 +17,7 @@ const works: Work[] = [
     description: "ルービックキューブの歴史、論理的思考力への効果、および解法の解説を目的としたWebアプリケーションを開発しました。",
     tech: "HTML / CSS / JavaScript / Cookie / Netlify",
     url: "https://rubik-s.netlify.app/",
+    imagePath: "/images/rubiks-main.png",
   },
   {
     id: "maze-game",
@@ -22,6 +25,7 @@ const works: Work[] = [
     description: "Unityを用いて、プレイするたびに構造が変化する迷路を攻略する3Dアクションゲームを開発しました。",
     tech: "Unity / C# / Netlify",
     url: "https://maze-eat.netlify.app/",
+    imagePath: "/images/maze-main.png",
   },
   {
     id: "escape-game",
@@ -29,6 +33,7 @@ const works: Work[] = [
     description: "Android向けの2D脱出ゲームアプリを開発し、Google Playストアにて一般公開を行いました。企画から設計、実装、ストアリリースまでの一連の工程を単独で完遂しました。",
     tech: "Unity / C# / Google Play / AdMob",
     url: "https://play.google.com/store/apps/details?id=com.creampan.illustrationroom",
+    imagePath: "/images/escape-main.png",
   },
   {
     id: "typing-game",
@@ -36,6 +41,7 @@ const works: Work[] = [
     description: "「シュルレアリスム」をテーマに、PC向けローマ字タイピング練習アプリをUnityを用いて開発しました。",
     tech: "Unity / C# / Netlify",
     url: "https://men-da.netlify.app/",
+    imagePath: "/images/menda-main.png",
   },
 ];
 
@@ -65,10 +71,12 @@ export default function Home() {
       {/* ===== Hero ===== */}
       <section className="mb-10">
         <div className="relative w-30 h-30 md:w-32 md:h-32 rounded-full overflow-hidden border-2 border-emerald-primary/20 shadow-lg">
-        <img 
+        <Image 
           src="/images/boku.jpg" 
           className="object-cover w-full h-full"
           alt="Takato Ishii"
+          fill
+          priority
         />
       </div>
       <h1 className="text-4xl font-bold text-text-main tracking-tight">
@@ -126,6 +134,7 @@ export default function Home() {
             key={work.id}
             className="
               group
+              flex flex-col
               border border-slate-800
               rounded-2xl
               p-8
@@ -136,6 +145,14 @@ export default function Home() {
               hover:-translate-y-1
             "
           >
+            <div className="w-full max-w-md h-48 md:h-56 relative overflow-hidden bg-slate-900/50 mx-auto rounded-lg mb-6 shrink-0">
+              <Image 
+                src={work.imagePath} 
+                alt={work.title}
+                fill
+                className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <h3 className="text-xl font-bold group-hover:text-emerald-primary transition-colors">
                 {work.title}

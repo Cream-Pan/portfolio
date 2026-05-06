@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -42,11 +43,11 @@ export default function RootLayout({
               TI.
             </a>
             <div className="flex gap-3 md:gap-6 text-[12px] md:text-sm font-medium text-text-sub">
-              <a href="/#about" className="hover:text-white transition-colors">Strengths</a>
-              <a href="/#works" className="hover:text-white transition-colors">Works</a>
-              <a href="/#achievements" className="hover:text-white transition-colors">Achievements</a>
-              <a href="/#skills" className="hover:text-white transition-colors">Skills</a>
-              <a href="/#contact" className="hover:text-white transition-colors">Contact</a>
+              <Link href="/#about" className="hover:text-white transition-colors">Strengths</Link>
+              <Link href="/#works" className="hover:text-white transition-colors">Works</Link>
+              <Link href="/#achievements" className="hover:text-white transition-colors">Achievements</Link>
+              <Link href="/#skills" className="hover:text-white transition-colors">Skills</Link>
+              <Link href="/#contact" className="hover:text-white transition-colors">Contact</Link>
             </div>
           </nav>
         </header>
