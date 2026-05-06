@@ -291,6 +291,17 @@ export default function Home() {
           https://github.com/Cream-Pan
         </a>
       </div>
+      <div className="space-y-2">
+        <p className="text-text-sub text-sm">
+          Qiita
+        </p>
+        <a 
+          href="https://qiita.com/Cream-Pan" 
+          className="text-emerald-primary hover:underline font-mono"
+        >
+          https://qiita.com/Cream-Pan
+        </a>
+      </div>
       <p className="mt-12 text-xs text-gray-500">
         © 2026 Takato Ishii. Built with Next.js.
       </p>
