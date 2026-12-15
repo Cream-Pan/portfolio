@@ -287,6 +287,10 @@ export const worksList: WorkItem[] = [
           label: { ja: "研究室論文ページ", en: "Lab Paper" },
           url: "https://dl.x-lab.team/papers/56",
         },
+        {
+          label: { ja: "研究室note解説記事", en: "Article (note)" },
+          url: "https://note.com/xlab_agu/n/n64fd4058e526",
+        },
       ],
     },
   },
@@ -326,12 +330,12 @@ export const worksList: WorkItem[] = [
       },
       links: [
         {
-          label: { ja: "研究室論文ページ", en: "Lab Paper" },
-          url: "https://dl.x-lab.team/papers/24",
+          label: { ja: "公式ページ", en: "Official Page" },
+          url: "https://sites.google.com/view/sichi/sichi2024?authuser=0",
         },
         {
-          label: { ja: "研究室note解説記事", en: "Article (note)" },
-          url: "https://note.com/xlab_agu/n/n64fd4058e526",
+          label: { ja: "研究室論文ページ", en: "Lab Paper" },
+          url: "https://dl.x-lab.team/papers/24",
         },
       ],
     },
