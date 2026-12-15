@@ -47,6 +47,9 @@ export const metadata: Metadata = {
   icons: {
     icon: "/icon.png",
   },
+  verification: {
+    google: "1lER07Lu4N5LUlvf8SMolHoYSDaP3_YhF1fFMvt-BFc",
+  },
   openGraph: {
     title: "石井貴翔 (Takato Ishii) | ポートフォリオ",
     description:
