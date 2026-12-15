@@ -1,12 +1,37 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #0f1635; 
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --text-main: #0f172a;
+  --text-sub: #475569;
+  --selection-bg: #059669;
+
+  --surface-card: rgba(255, 255, 255, 0.85);
+  --surface-card-alt: rgba(241, 245, 249, 0.85);
+  --border-subtle: #e2e8f0;
+  --header-bg: rgba(248, 250, 252, 0.88);
+  --header-border: #e2e8f0;
+
+  --color-emerald-primary: #059669;
+  --color-emerald-soft: #d1fae5;
+}
+
+.dark {
+  --background: #0f1635;
   --foreground: #f8fafc;
   --text-main: #f8fafc;
-  --text-sub: #94a3b8; 
+  --text-sub: #94a3b8;
   --selection-bg: #059669;
-  
+
+  --surface-card: rgba(30, 41, 59, 0.4);
+  --surface-card-alt: rgba(30, 41, 59, 0.3);
+  --border-subtle: #1e293b;
+  --header-bg: rgba(92, 100, 130, 0.9);
+  --header-border: #1e293b;
+
   --color-emerald-primary: #10b981;
   --color-emerald-soft: #064e3b;
 }
@@ -16,6 +41,9 @@
   --color-text-sub: var(--text-sub);
   --color-emerald-primary: var(--color-emerald-primary);
   --color-emerald-soft: var(--color-emerald-soft);
+  --color-surface-card: var(--surface-card);
+  --color-surface-card-alt: var(--surface-card-alt);
+  --color-border-subtle: var(--border-subtle);
 }
 
 body {
@@ -24,6 +52,7 @@ body {
   font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 ::selection {
@@ -32,5 +61,5 @@ body {
 }
 
 section[id] {
-  scroll-margin-top: 1rem; /* 80px */
+  scroll-margin-top: 5rem;
 }
