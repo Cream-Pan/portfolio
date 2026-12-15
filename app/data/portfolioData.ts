@@ -48,6 +48,8 @@ export type WorkItem = {
   };
 };
 
+export const SITE_URL = "https://takato-ishii.vercel.app";
+
 export const socialLinks = {
   email: "aaotktcareer.05561519@gmail.com",
   github: "https://github.com/Cream-Pan",
