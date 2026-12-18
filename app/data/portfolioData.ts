@@ -21,7 +21,6 @@ export type ExperienceEntry = {
   company: LocalizedText;
   period: LocalizedText;
   role: LocalizedText;
-  description: LocalizedText;
   hasFujitsuBadge?: boolean;
 };
 
@@ -628,10 +627,6 @@ export const experienceSection = {
         ja: "長期インターンシップ（R&D部門 XR・AIアプリケーション開発エンジニア）",
         en: "Long-Term Internship (R&D Division, XR & AI Application Engineer)",
       },
-      description: {
-        ja: "スマートグラス（Android XR / XREAL）を用いた現場作業支援アプリケーションのプロトタイピングに従事。両手が塞がる現場環境を想定したUI設計や、実運用を見据えたコンポーネント設計・技術検証を担当。",
-        en: "Engaged in prototyping field-work support applications using smart glasses (Android XR / XREAL). Responsible for UI design tailored to hands-free environments and component architecture for practical deployment.",
-      },
     },
     {
       id: "fujitsu-japan",
@@ -646,10 +641,6 @@ export const experienceSection = {
       role: {
         ja: "長期実践型インターンシップ（社会インフラ向けシステム構築・運用業務体験）",
         en: "2-Month Practical Internship (Social Infrastructure System Engineering & Operations)",
-      },
-      description: {
-        ja: "公共・防災領域におけるシステム設計・構築・テスト・運用保守の現場プロセスを体験し、社会インフラに求められる堅牢性と品質担保の観点を習得。",
-        en: "Experienced end-to-end system design, construction, testing, and operations in public/disaster-prevention domains, mastering reliability and quality assurance standards for social infrastructure.",
       },
       hasFujitsuBadge: true,
     },
@@ -666,10 +657,6 @@ export const experienceSection = {
       role: {
         ja: "職場密着型インターンシップ",
         en: "2-Week Workplace Internship",
-      },
-      description: {
-        ja: "Android（Kotlin）を用いた新規アプリケーションの企画・UI設計からプロトタイプ実装、社内ユーザーテストによるアジャイルな改善サイクルまでを一貫して経験。",
-        en: "Experienced the full cycle from ideation and UI design to Android (Kotlin) prototyping and iterative improvements via internal user testing.",
       },
     },
   ] as ExperienceEntry[],

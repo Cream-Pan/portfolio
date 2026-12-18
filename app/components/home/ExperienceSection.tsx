@@ -37,12 +37,8 @@ export function ExperienceSection({
               </span>
             </div>
 
-            <p className="text-sm font-semibold text-emerald-primary mb-3">
+            <p className="text-sm font-semibold text-emerald-primary">
               {exp.role[lang]}
-            </p>
-
-            <p className="text-sm sm:text-base text-text-sub leading-relaxed">
-              {exp.description[lang]}
             </p>
 
             {exp.hasFujitsuBadge && (
