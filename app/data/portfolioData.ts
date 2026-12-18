@@ -1,4 +1,4 @@
-import type { Language } from "@/app/context/PortfolioContext";
+import type { Language } from "@/app/lib/i18n";
 
 export type LocalizedText = Record<Language, string>;
 
@@ -56,6 +56,49 @@ export const socialLinks = {
   qiita: "https://qiita.com/Cream-Pan",
   zenn: "https://zenn.dev/cream_pan",
   xlab: "https://x-lab.team/",
+};
+
+export const siteMetadata = {
+  title: {
+    ja: "石井貴翔 (Takato Ishii) | ポートフォリオ",
+    en: "Takato Ishii | Portfolio",
+  },
+  titleTemplate: {
+    ja: "%s | 石井貴翔 (Takato Ishii)",
+    en: "%s | Takato Ishii",
+  },
+  siteName: {
+    ja: "石井貴翔 (Takato Ishii) | Portfolio",
+    en: "Takato Ishii | Portfolio",
+  },
+  description: {
+    ja: "青山学院大学 理工学研究科（x-lab）所属のエンジニア 石井貴翔（Takato Ishii）のポートフォリオ。HCI・耳装着型デバイス研究、XR・Web・モバイルアプリ開発、ハードウェアからソフトウェアまで一貫した制作実績を掲載しています。",
+    en: "Portfolio of Takato Ishii, a graduate student engineer at Aoyama Gakuin University (x-lab). Covers HCI research on ear-worn devices, XR, web and mobile app development, and products built end to end from hardware to software.",
+  },
+  shortDescription: {
+    ja: "青山学院大学 理工学研究科（x-lab）所属のエンジニア 石井貴翔（Takato Ishii）のポートフォリオ。",
+    en: "Portfolio of Takato Ishii, a graduate student engineer at Aoyama Gakuin University (x-lab).",
+  },
+  ogLocale: {
+    ja: "ja_JP",
+    en: "en_US",
+  },
+  worksTitle: {
+    ja: "Works",
+    en: "Works",
+  },
+  worksDescription: {
+    ja: "研究・コンテスト受賞作品・個人開発アプリなど、石井貴翔（Takato Ishii）の制作実績の一覧です。",
+    en: "Projects by Takato Ishii, including research, award-winning contest entries, and personal apps.",
+  },
+  notFoundTitle: {
+    ja: "ページが見つかりません",
+    en: "Page not found",
+  },
+  notFoundDescription: {
+    ja: "お探しのページは移動または削除された可能性があります。",
+    en: "The page you are looking for may have been moved or removed.",
+  },
 };
 
 export const navItems: { href: string; label: LocalizedText }[] = [
@@ -500,6 +543,10 @@ export const worksList: WorkItem[] = [
   },
 ];
 
+export function getWorkBySlug(slug: string): WorkItem | undefined {
+  return worksList.find((work) => work.slug === slug);
+}
+
 export const worksSectionLabels = {
   featuredHeading: {
     ja: "Featured Works",
@@ -520,6 +567,14 @@ export const worksSectionLabels = {
   viewDetails: {
     ja: "詳細を見る",
     en: "View Details",
+  },
+  playVideo: {
+    ja: "動画を再生",
+    en: "Play video",
+  },
+  noMedia: {
+    ja: "メディアなし",
+    en: "No Media Available",
   },
   detailBlocks: {
     background: {

@@ -8,13 +8,11 @@ import React, {
   useSyncExternalStore,
 } from "react";
 
-export type Language = "ja" | "en";
+// 言語は URL（/ と /en）で決まるので、ここではテーマだけを扱う。
+
 export type Theme = "dark" | "light";
 
 type PortfolioContextValue = {
-  lang: Language;
-  setLang: (lang: Language) => void;
-  toggleLang: () => void;
   theme: Theme;
   setTheme: (theme: Theme) => void;
   toggleTheme: () => void;
@@ -25,7 +23,6 @@ const PortfolioContext = createContext<PortfolioContextValue | undefined>(
   undefined
 );
 
-const LANG_STORAGE_KEY = "portfolio-lang";
 const THEME_STORAGE_KEY = "portfolio-theme";
 const PREFS_EVENT = "portfolio-prefs-change";
 
@@ -36,16 +33,6 @@ function subscribePrefs(callback: () => void) {
     window.removeEventListener("storage", callback);
     window.removeEventListener(PREFS_EVENT, callback);
   };
-}
-
-function getLangSnapshot(): Language {
-  try {
-    const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
-    if (saved === "ja" || saved === "en") return saved;
-  } catch {
-    // Ignore storage access errors
-  }
-  return "ja";
 }
 
 function getThemeSnapshot(): Theme {
@@ -61,11 +48,6 @@ function getThemeSnapshot(): Theme {
 const emptySubscribe = () => () => {};
 
 export function PortfolioProvider({ children }: { children: React.ReactNode }) {
-  const lang = useSyncExternalStore<Language>(
-    subscribePrefs,
-    getLangSnapshot,
-    () => "ja"
-  );
   const theme = useSyncExternalStore<Theme>(
     subscribePrefs,
     getThemeSnapshot,
@@ -78,28 +60,9 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   );
 
   useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
-
-  useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
     document.documentElement.style.colorScheme = theme;
   }, [theme]);
-
-  const setLang = useCallback((nextLang: Language) => {
-    try {
-      window.localStorage.setItem(LANG_STORAGE_KEY, nextLang);
-    } catch {
-      // Ignore storage errors
-    }
-    window.dispatchEvent(new Event(PREFS_EVENT));
-  }, []);
-
-  const toggleLang = useCallback(() => {
-    const current = getLangSnapshot();
-    const next: Language = current === "ja" ? "en" : "ja";
-    setLang(next);
-  }, [setLang]);
 
   const setTheme = useCallback((nextTheme: Theme) => {
     try {
@@ -119,9 +82,6 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   return (
     <PortfolioContext.Provider
       value={{
-        lang,
-        setLang,
-        toggleLang,
         theme,
         setTheme,
         toggleTheme,

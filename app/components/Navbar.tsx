@@ -1,16 +1,49 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { usePortfolio } from "@/app/context/PortfolioContext";
 import { navItems } from "@/app/data/portfolioData";
+import {
+  localizePath,
+  switchLanguagePath,
+  type Language,
+} from "@/app/lib/i18n";
 
-export function Navbar() {
-  const { lang, toggleLang, theme, toggleTheme, mounted } = usePortfolio();
+const MOBILE_MENU_ID = "mobile-navigation";
+
+export function Navbar({ lang }: { lang: Language }) {
+  const { theme, toggleTheme, mounted } = usePortfolio();
+  const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+
+  const otherLang: Language = lang === "ja" ? "en" : "ja";
+  const switchHref = switchLanguagePath(pathname ?? "/", otherLang);
+
+  // モバイルメニューは Esc キーとヘッダーの外のクリックでも閉じる
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    const handlePointerDown = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) {
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [mobileMenuOpen]);
 
   return (
     <header
+      ref={headerRef}
       className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b transition-colors duration-200"
       style={{
         backgroundColor: "var(--header-bg)",
@@ -19,7 +52,7 @@ export function Navbar() {
     >
       <nav className="w-full max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <Link
-          href="/"
+          href={localizePath("/", lang)}
           className="font-bold text-lg text-emerald-primary hover:opacity-80 transition-opacity shrink-0"
         >
           TI.
@@ -30,7 +63,7 @@ export function Navbar() {
           {navItems.map((item) => (
             <Link
               key={item.href}
-              href={item.href}
+              href={localizePath(item.href, lang)}
               className="hover:text-emerald-primary dark:hover:text-white transition-colors whitespace-nowrap"
             >
               {item.label[lang]}
@@ -41,9 +74,9 @@ export function Navbar() {
         {/* Right Controls: JP/EN Toggle, Theme Toggle, Mobile Menu */}
         <div className="flex items-center gap-2 shrink-0">
           {/* JP / EN Language Toggle */}
-          <button
-            type="button"
-            onClick={toggleLang}
+          <Link
+            href={switchHref}
+            hrefLang={otherLang}
             aria-label={
               lang === "ja" ? "Switch language to English" : "日本語に切り替え"
             }
@@ -67,7 +100,7 @@ export function Navbar() {
             >
               EN
             </span>
-          </button>
+          </Link>
 
           {/* Dark / Light Mode Toggle */}
           <button
@@ -124,6 +157,7 @@ export function Navbar() {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
+            aria-controls={MOBILE_MENU_ID}
             className="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-300 dark:border-slate-600/80 bg-white/70 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 hover:border-emerald-primary transition-colors cursor-pointer"
           >
             <svg
@@ -154,6 +188,7 @@ export function Navbar() {
       {/* Mobile Dropdown Menu */}
       {mobileMenuOpen && (
         <div
+          id={MOBILE_MENU_ID}
           className="md:hidden border-t px-6 py-4 flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium text-slate-700 dark:text-slate-200"
           style={{
             backgroundColor: "var(--header-bg)",
@@ -163,7 +198,7 @@ export function Navbar() {
           {navItems.map((item) => (
             <Link
               key={item.href}
-              href={item.href}
+              href={localizePath(item.href, lang)}
               onClick={() => setMobileMenuOpen(false)}
               className="hover:text-emerald-primary dark:hover:text-white transition-colors"
             >

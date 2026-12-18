@@ -1,32 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { usePortfolio } from "@/app/context/PortfolioContext";
+import { useRef, useState } from "react";
 import { experienceSection } from "@/app/data/portfolioData";
+import type { Language } from "@/app/lib/i18n";
 
 export type BadgeAvailability = {
   hasPng: boolean;
   hasPdf: boolean;
 };
 
-export function FujitsuBadge({ hasPng, hasPdf }: BadgeAvailability) {
-  const { lang } = usePortfolio();
+export function FujitsuBadge({
+  lang,
+  hasPng,
+  hasPdf,
+}: BadgeAvailability & { lang: Language }) {
   const labels = experienceSection.badgeLabels;
   const [pngFailed, setPngFailed] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
+  // <dialog> の showModal() を使うと、Esc で閉じる・開いている間フォーカスを
+  // モーダル内に留める・閉じたら元のボタンにフォーカスを戻す、をブラウザがやってくれる
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const openModal = () => dialogRef.current?.showModal();
+  const closeModal = () => dialogRef.current?.close();
 
   const showPng = hasPng && !pngFailed;
-
-  useEffect(() => {
-    if (!modalOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setModalOpen(false);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [modalOpen]);
 
   return (
     <>
@@ -34,7 +30,7 @@ export function FujitsuBadge({ hasPng, hasPdf }: BadgeAvailability) {
         {showPng ? (
           <button
             type="button"
-            onClick={() => setModalOpen(true)}
+            onClick={openModal}
             aria-label={labels.clickToEnlarge[lang]}
             className="group/badge relative w-20 h-20 rounded-xl overflow-hidden border border-emerald-primary/40 shadow-sm shrink-0 bg-slate-950 cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-primary"
           >
@@ -91,7 +87,7 @@ export function FujitsuBadge({ hasPng, hasPdf }: BadgeAvailability) {
             {showPng && (
               <button
                 type="button"
-                onClick={() => setModalOpen(true)}
+                onClick={openModal}
                 className="text-xs text-text-sub hover:text-emerald-primary underline underline-offset-2 transition-colors cursor-pointer"
               >
                 {labels.clickToEnlarge[lang]}
@@ -137,25 +133,24 @@ export function FujitsuBadge({ hasPng, hasPdf }: BadgeAvailability) {
       </div>
 
       {/* Modal for enlarged Open Badge PNG */}
-      {modalOpen && showPng && (
-        <div
-          role="dialog"
-          aria-modal="true"
+      {showPng && (
+        <dialog
+          ref={dialogRef}
           aria-label={labels.badgeCaption[lang]}
-          onClick={() => setModalOpen(false)}
-          className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4"
+          // 背景（dialog 自身）をクリックしたら閉じる。中身のクリックは target が子要素になる
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeModal();
+          }}
+          className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-slate-700 bg-white dark:bg-[#0f1635] p-0 shadow-2xl backdrop:bg-slate-950/80 backdrop:backdrop-blur-sm"
         >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-md rounded-2xl border border-slate-700 bg-white dark:bg-[#0f1635] p-6 shadow-2xl space-y-4"
-          >
+          <div className="p-6 space-y-4">
             <div className="flex items-center justify-between gap-4">
               <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-soft text-emerald-primary border border-emerald-primary/25">
                 {labels.verifiedTitle[lang]}
               </span>
               <button
                 type="button"
-                onClick={() => setModalOpen(false)}
+                onClick={closeModal}
                 aria-label={labels.closeModal[lang]}
                 className="p-1.5 rounded-lg text-text-sub hover:text-text-main hover:bg-slate-200/50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
               >
@@ -201,7 +196,7 @@ export function FujitsuBadge({ hasPng, hasPdf }: BadgeAvailability) {
               </div>
             )}
           </div>
-        </div>
+        </dialog>
       )}
     </>
   );

@@ -1,18 +1,16 @@
-"use client";
-
 import Link from "next/link";
-import { usePortfolio } from "@/app/context/PortfolioContext";
 import { worksList, worksSectionLabels } from "@/app/data/portfolioData";
 import { WorkMedia } from "@/app/components/WorkMedia";
+import { localizePath, type Language } from "@/app/lib/i18n";
 
-export default function WorksPage() {
-  const { lang } = usePortfolio();
+/** 作品一覧ページ。日本語（/works）と英語（/en/works）の両方から使う */
+export function WorksIndex({ lang }: { lang: Language }) {
 
   return (
     <main className="min-h-screen w-full max-w-5xl mx-auto px-6 py-16 md:py-24">
       <div className="mb-10">
         <Link
-          href="/"
+          href={localizePath("/", lang)}
           className="inline-flex items-center gap-1.5 text-sm text-text-sub hover:text-emerald-primary transition-colors mb-4"
         >
           ← {worksSectionLabels.detailBlocks.backToHome[lang]}
@@ -37,6 +35,7 @@ export default function WorksPage() {
                 videoPath={work.videoPath}
                 imagePath={work.imagePath}
                 variant="card"
+                lang={lang}
               />
             </div>
 
@@ -56,7 +55,7 @@ export default function WorksPage() {
 
             <div className="mt-5 pt-3 border-t border-border-subtle">
               <Link
-                href={`/works/${work.slug}`}
+                href={localizePath(`/works/${work.slug}`, lang)}
                 className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-primary hover:opacity-80 transition-opacity"
               >
                 {worksSectionLabels.viewDetails[lang]} →
