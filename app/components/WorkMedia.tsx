@@ -1,33 +1,27 @@
-"use client";
-
 import Image from "next/image";
+import { worksSectionLabels } from "@/app/data/portfolioData";
+import type { Language } from "@/app/lib/i18n";
+import { getYouTubeId } from "@/app/lib/youtube";
+import { LazyVideo } from "./LazyVideo";
+import { YouTubeEmbed } from "./YouTubeEmbed";
 
 type WorkMediaProps = {
   title: string;
+  lang: Language;
   videoPath?: string;
   imagePath?: string;
   variant?: "card" | "detail";
 };
 
-export const getEmbedUrl = (url: string) => {
-  if (url.includes("youtube.com") || url.includes("youtu.be")) {
-    if (url.includes("/embed/")) {
-      return url;
-    }
-    const videoId = url.split("v=")[1] || url.split("/").pop()?.split("?")[0];
-    return `https://www.youtube.com/embed/${videoId}`;
-  }
-  return url;
-};
-
+/** 作品の動画（mp4 / YouTube）か画像を表示する。一覧カードと詳細ページで共通 */
 export function WorkMedia({
   title,
+  lang,
   videoPath,
   imagePath,
   variant = "detail",
 }: WorkMediaProps) {
-  const isYouTube =
-    videoPath?.includes("youtube.com") || videoPath?.includes("youtu.be");
+  const youTubeId = videoPath ? getYouTubeId(videoPath) : null;
 
   const containerClass =
     variant === "card"
@@ -36,31 +30,28 @@ export function WorkMedia({
 
   return (
     <div className={containerClass}>
-      {videoPath ? (
-        isYouTube ? (
-          <iframe
-            src={getEmbedUrl(videoPath)}
-            title={title}
-            className="absolute inset-0 w-full h-full"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
-        ) : (
-          <video
-            src={videoPath}
-            controls
-            muted
-            autoPlay
-            loop
-            playsInline
-            className="absolute inset-0 w-full h-full object-contain"
-          />
-        )
+      {youTubeId ? (
+        <YouTubeEmbed
+          videoId={youTubeId}
+          title={title}
+          playLabel={`${worksSectionLabels.playVideo[lang]}: ${title}`}
+        />
+      ) : videoPath ? (
+        <LazyVideo
+          src={videoPath}
+          title={title}
+          className="absolute inset-0 w-full h-full object-contain"
+        />
       ) : imagePath ? (
         <Image
           src={imagePath}
           alt={title}
           fill
+          sizes={
+            variant === "card"
+              ? "(min-width: 768px) 50vw, 100vw"
+              : "(min-width: 1024px) 1024px, 100vw"
+          }
           className={
             variant === "card"
               ? "object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
@@ -69,7 +60,7 @@ export function WorkMedia({
         />
       ) : (
         <div className="flex h-full items-center justify-center text-slate-500 text-sm">
-          No Media Available
+          {worksSectionLabels.noMedia[lang]}
         </div>
       )}
     </div>

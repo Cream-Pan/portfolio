@@ -1,15 +1,19 @@
-"use client";
-
 import Link from "next/link";
-import { usePortfolio } from "@/app/context/PortfolioContext";
 import {
   worksSectionLabels,
   type WorkItem,
 } from "@/app/data/portfolioData";
+import { localizePath, type Language } from "@/app/lib/i18n";
 import { WorkMedia } from "./WorkMedia";
 
-export function WorkDetailClient({ project }: { project: WorkItem }) {
-  const { lang } = usePortfolio();
+/** 作品詳細ページ。日本語（/works/...）と英語（/en/works/...）の両方から使う */
+export function WorkDetail({
+  work: project,
+  lang,
+}: {
+  work: WorkItem;
+  lang: Language;
+}) {
   const labels = worksSectionLabels.detailBlocks;
 
   return (
@@ -18,7 +22,7 @@ export function WorkDetailClient({ project }: { project: WorkItem }) {
         {/* Breadcrumb back link */}
         <div className="mb-6">
           <Link
-            href="/#works"
+            href={localizePath("/#works", lang)}
             className="inline-flex items-center gap-1.5 text-sm text-text-sub hover:text-emerald-primary transition-colors"
           >
             ← {labels.backToHome[lang]}
@@ -49,6 +53,7 @@ export function WorkDetailClient({ project }: { project: WorkItem }) {
           videoPath={project.videoPath}
           imagePath={project.imagePath}
           variant="detail"
+          lang={lang}
         />
 
         {/* Unified 4-Block Detail Layout + Tech Stack Sidebar */}
@@ -124,7 +129,7 @@ export function WorkDetailClient({ project }: { project: WorkItem }) {
 
         <div className="mt-16 pt-8 border-t border-border-subtle flex flex-wrap justify-between items-center gap-4">
           <Link
-            href="/"
+            href={localizePath("/", lang)}
             className="text-sm text-text-sub hover:text-emerald-primary transition-colors"
           >
             ← {labels.backToHome[lang]}
