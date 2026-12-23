@@ -624,8 +624,8 @@ export const experienceSection = {
         en: "2026.03 - Present",
       },
       role: {
-        ja: "長期インターンシップ（R&D部門 XR・AIアプリケーション開発エンジニア）",
-        en: "Long-Term Internship (R&D Division, XR & AI Application Engineer)",
+        ja: "長期インターンシップ（開発本部 / XR・AIアプリケーション開発）",
+        en: "Long-Term Internship (Development Division, XR & AI Application Development)",
       },
     },
     {
